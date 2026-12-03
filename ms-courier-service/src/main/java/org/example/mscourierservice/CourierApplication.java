@@ -1,13 +1,13 @@
-package com.example.mspaymentservice;
+package org.example.mscourierservice;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class Application {
+public class CourierApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(Application.class, args);
+        SpringApplication.run(CourierApplication.class, args);
     }
 
 }

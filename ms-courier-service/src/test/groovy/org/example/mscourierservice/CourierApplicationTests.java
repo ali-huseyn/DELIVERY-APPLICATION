@@ -1,10 +1,10 @@
-package org.example.mspaymentservice;
+package org.example.mscourierservice;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class ApplicationTests {
+class CourierApplicationTests {
 
     @Test
     void contextLoads() {

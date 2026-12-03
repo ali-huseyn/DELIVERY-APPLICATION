@@ -1,6 +1,8 @@
 package com.example.mspaymentservice.service;
 
 import com.example.mspaymentservice.dto.OrderEvent;
+import com.example.mspaymentservice.entity.CourierBalanceEntity;
+import com.example.mspaymentservice.exception.CourierBalanceNotFoundException;
 import com.example.mspaymentservice.exception.OrderAlreadyExistsException;
 import com.example.mspaymentservice.mapper.CourierBalanceMapper;
 import com.example.mspaymentservice.mapper.PaymentMapper;
@@ -46,10 +48,7 @@ public class PaymentService {
     @Transactional
     public void completePayment(OrderEvent event) {
 
-        var payment = paymentRepository.findByOrderId(
-                event.getOrderId()).orElseThrow(()
-                -> new IllegalStateException("Payment not found for orderId: "
-                + event.getOrderId()));
+        var payment = paymentRepository.findByOrderId(event.getOrderId()).orElseThrow(() -> new IllegalStateException("Payment not found for orderId: " + event.getOrderId()));
 
         if (payment.getPaymentStatus().equals(COMPLETED)) {
             return;
@@ -80,6 +79,10 @@ public class PaymentService {
         payment.setCompletedAt(LocalDateTime.now());
 
 
+    }
+
+    public CourierBalanceEntity getCourierBalance(Long courierId) {
+        return courierBalanceRepository.findByCourierId(courierId).orElseThrow(() -> new CourierBalanceNotFoundException("COURIER NOT FOUND EXCEPTION"));
     }
 
 }
